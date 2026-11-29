@@ -4,14 +4,16 @@ title: Development
 permalink: /development/
 ---
 
-Open-source Python infrastructure for computational economics, built as one stack: acquisition libraries pull from primary sources, representation layers give the data typed structure, and modeling libraries sit on top. Each package is independently useful and released to the same standard — full type coverage, sync/async parity where there is I/O, defensive validation, documentation generated from doctested docstrings, signed releases, and archived versions with citable DOIs.
+Open-source Python infrastructure for computational economics, built as one stack: acquisition libraries pull from primary sources, representation layers give the data typed structure, a data layer gathers the clients under one import, and modeling libraries sit on top of a numerical engine published as its own distribution. The top-level packages are independently useful and released to the same standard — full type coverage, sync/async parity where there is I/O, defensive validation, documentation generated from doctested docstrings, signed releases, and archived versions with citable DOIs. `cultivars-data` and `cultivars-engine` are component distributions of cultivars, early in their `0.0.x` series and working toward that standard.
 
 | Layer | Project | Status |
 |---|---|---|
-| Acquisition | [`fedfred`](#fedfred) — Federal Reserve data | Released (3.0.0)|
+| Acquisition | [`fedfred`](#fedfred) — Federal Reserve data | Released (3.0.0) |
 | Acquisition | [`edgar-sec`](#edgar-sec) — SEC EDGAR filings | Released (2.0.1) |
 | Representation | [`toros`](#toros) — self-validating financial objects | In development |
-| Modeling | [`cultivars`](#cultivars) — time series econometrics | Pre-released (1.0.0a4) |
+| Data access | [`cultivars-data`](#cultivars-data) — provider clients under one import | Released (0.0.1) |
+| Numerics | [`cultivars-engine`](#cultivars-engine) — the engine behind cultivars | Released (0.0.4) |
+| Modeling | [`cultivars`](#cultivars) — time series econometrics | Pre-released (1.0.0a7) |
 | Modeling | [`ns-sdn`](#ns-sdn) — neural spectral state space | Released (1.0.0) |
 | Application | [`autofed`](#autofed) — RL for monetary policy | Research |
 
@@ -99,6 +101,59 @@ Flagship project of [toros-dev](https://github.com/toros-dev).
 
 ---
 
+<h2 id="cultivars-data">cultivars-data</h2>
+
+<div align="center">
+  <img src="https://raw.githubusercontent.com/nikhilxsunder/cultivars-data/main/assets/exported/cultivars_data_banner.png" alt="cultivars-data banner">
+</div>
+
+<p align="center">
+  <a href="https://pypi.org/project/cultivars-data/"><img src="https://img.shields.io/pypi/v/cultivars-data.svg" alt="PyPI version"></a>
+  <a href="https://pypi.org/project/cultivars-data/"><img src="https://img.shields.io/pypi/pyversions/cultivars-data.svg" alt="Python versions"></a>
+  <a href="https://github.com/nikhilxsunder/cultivars-data/blob/main/LICENSE"><img src="https://img.shields.io/pypi/l/cultivars-data.svg" alt="License"></a>
+</p>
+
+> **The data layer for cultivars: the clients that bring public economic and financial series into a workflow, under one import.**
+
+cultivars-data (import name `cultivars_data`) is where the acquisition clients meet. The models in cultivars take arrays; the series behind those arrays come from a small number of public providers, each served by a client with its own repository, documentation and release cycle. This package re-exports those clients under names that say what kind of data they carry, beginning with `cultivars_data.economic` — which is the `fedfred` module itself, not a wrapper, so every class and function on it is fedfred's, documented and versioned there. `edgar-sec` and `toros` are installed alongside it and imported under their own names until their aliases ship. Nothing is estimated or transformed here, the package never reads or stores a credential, and importing it makes no network request.
+
+It was split out of `cultivars.data` in cultivars 1.0.0a7: cultivars requires it, no model imports it, and the dependency runs one way, so what crosses the boundary is an array and a tuple of names. Next on its roadmap is the connector — one provider-neutral call that takes a mapping of names to series and returns an aligned panel, including real-time vintages, so a backtest can run on the data a forecaster actually had. The package is in its `0.0.x` series and names may still change between releases.
+
+```shell
+pip install cultivars-data
+```
+
+[PyPI](https://pypi.org/project/cultivars-data/) · [GitHub](https://github.com/nikhilxsunder/cultivars-data)
+
+---
+
+<h2 id="cultivars-engine">cultivars-engine</h2>
+
+<div align="center">
+  <img src="https://raw.githubusercontent.com/nikhilxsunder/cultivars-engine/main/assets/exported/cultivars_engine_banner.png" alt="cultivars-engine banner">
+</div>
+
+<p align="center">
+  <a href="https://pypi.org/project/cultivars-engine/"><img src="https://img.shields.io/pypi/v/cultivars-engine.svg" alt="PyPI version"></a>
+  <a href="https://pypi.org/project/cultivars-engine/"><img src="https://img.shields.io/pypi/pyversions/cultivars-engine.svg" alt="Python versions"></a>
+  <a href="https://github.com/nikhilxsunder/cultivars-engine/blob/main/LICENSE"><img src="https://img.shields.io/pypi/l/cultivars-engine.svg" alt="License"></a>
+  <a href="https://pepy.tech/projects/cultivars-engine"><img src="https://static.pepy.tech/badge/cultivars-engine" alt="PyPI Downloads"></a>
+</p>
+
+> **The numerical engine behind cultivars: primitives, state-space substrates, estimators, samplers and result records, published as its own distribution and pinned exactly by every cultivars release.**
+
+cultivars-engine (import name `cultivars_engine`) holds what sits beneath the public models: about 42,000 lines of numerical code in two private layers. `_core` is 21 modules of primitives that know nothing about any model — input validators, matrix and lag-polynomial routines, estimators, single-draw sampling primitives, stationarity transforms and reparameterizations, spectra, wavelets, scoring rules, and the value objects behind every summary. `_internals` is 31 modules of model machinery — the linear-Gaussian and nonlinear state-space substrates with their filters and smoothers, the Hamilton filter and Kim smoother, optimizer objectives, solvers, priors, simulators, the fit, posterior and result records, and the protected base classes the public models subclass. Three small public modules — `exceptions`, `summary` and `typing` — are shared by both packages and re-exported by cultivars as the same objects under either import path.
+
+The boundary is private, so the pin is exact: each cultivars release declares one engine release with `==`, never a range, and the two version numbers move independently (cultivars 1.0.0a7 pins 0.0.4). Engine code imports nothing from cultivars and requires `numpy` and `scipy` alone. This is not the package to install for modeling — install cultivars and it brings the engine it was built against. Install the engine directly only to work on it, or to build on its internals with an exact pin of your own.
+
+```shell
+pip install "cultivars-engine==0.0.4"
+```
+
+[PyPI](https://pypi.org/project/cultivars-engine/) · [GitHub](https://github.com/nikhilxsunder/cultivars-engine)
+
+---
+
 <h2 id="cultivars">cultivars</h2>
 
 <div align="center">
@@ -117,9 +172,19 @@ Flagship project of [toros-dev](https://github.com/toros-dev).
 
 > **Research-grade time series econometrics for Python: ARIMA to state space, VAR to structural identification, Bayesian and spectral methods, on one estimation surface.**
 
-cultivars is a single, typed, dependency-light library for the econometric time-series toolkit, written so that a research result can be reproduced from the summary it prints. Every model is a class holding a specification; `fit()` (or `identify()`) returns an immutable record that renders the same way everywhere, carries its own diagnostics, and refuses to report what its assumptions do not support. Estimation and identification are separate acts: a reduced form is fitted once and reports only what the data determine, and anything that needs an assumption — a causal ordering, a sign pattern, an instrument, a prior — is constructed from that result and restates the assumption in its own summary, so an impulse response can always be traced to what signed it.
+cultivars is a single, typed, dependency-light library for the econometric time-series toolkit, written so that a research result can be reproduced from the summary it prints. Every model is a class holding a specification; `fit()` (or `identify()`) returns an immutable record that renders the same way everywhere, carries its own diagnostics, and refuses to report what its assumptions do not support. Estimation and identification are separate acts: a reduced form is fitted once and reports only what the data determine, and anything that needs an assumption — a causal ordering, a sign pattern, an instrument, a prior — is constructed from that result and restates the assumption in its own summary, so an impulse response can always be traced to what signed it. Failures say what kind of fix is needed: every exception derives from `CultivarsError` through `DimensionError` (reshape the data), `SpecificationError` (change the choice) or `NumericalError` (look at the numbers), and each also derives from the matching builtin.
 
-The modeling surface is now complete across ten areas: univariate models from ARIMA and SARIMAX through the GARCH family, stochastic volatility, unobserved components and regime-switching autoregressions; reduced-form VARs, VECMs, panel, mixed-frequency and global VARs; large-dimensional Bayesian VARs with Minnesota, hierarchical and shrinkage priors, dynamic factor models and FAVAR; nonlinear, quantile and time-varying-parameter VARs with Markov switching; structural identification by recursive, long-run, sign, narrative, instrument, heteroskedasticity and non-Gaussian schemes, set-identification bounds, and perturbation-solved DSGE estimation; a linear-Gaussian state-space substrate with nonlinear and particle filters; spectral and wavelet analysis; Bayesian diagnostics and model combination; forecast evaluation; and the standard battery of unit-root, cointegration, break and stability tests. Dependencies are `numpy`, `scipy` and `fedfred`, so it reads FRED directly and forms the modeling layer of the acquisition-to-model stack above.
+The modeling surface is complete across ten areas: univariate models from ARIMA and SARIMAX through the GARCH family, stochastic volatility, unobserved components and regime-switching autoregressions; reduced-form VARs, VECMs, panel, mixed-frequency and global VARs; large-dimensional Bayesian VARs with Minnesota, hierarchical and shrinkage priors, dynamic factor models and FAVAR; nonlinear, quantile and time-varying-parameter VARs with Markov switching; structural identification by recursive, long-run, sign, narrative, instrument, heteroskedasticity and non-Gaussian schemes, set-identification bounds, and perturbation-solved DSGE estimation; a linear-Gaussian state-space substrate with nonlinear and particle filters; spectral and wavelet analysis; Bayesian diagnostics and model combination; forecast evaluation; and the standard battery of unit-root, cointegration, break and stability tests.
+
+As of 1.0.0a7 it is published as three distributions that install together; `pip install --pre cultivars` brings all of them.
+
+| Distribution | Holds | Requires |
+|---|---|---|
+| `cultivars` | Every public model, test, filter and result | The two below, and [`ns-sdn`](#ns-sdn) for `cultivars.experimental` |
+| [`cultivars-engine`](#cultivars-engine) | The private numerical layers the public classes are built on, pinned exactly by each release | `numpy`, `scipy` |
+| [`cultivars-data`](#cultivars-data) | The data layer: provider clients under one import | [`fedfred`](#fedfred), [`edgar-sec`](#edgar-sec), [`toros`](#toros) |
+
+The models run on `numpy` and `scipy` alone and none of them imports the data layer. `cultivars.data` is gone — `from cultivars.data import economic` becomes `from cultivars_data import economic` — and `matplotlib` is no longer installed with the package. `cultivars.experimental` re-exports the NS-SDN from `ns-sdn` under a looser contract than the stable subpackages, where a model from a recent paper can be used and tested against its published results before it earns a stable name. cultivars sits at the top of the acquisition-to-model stack above: the public API is settling toward 1.0.0 and module paths may still move between alphas, so pin the exact version in anything that must not change.
 
 ```shell
 pip install --pre cultivars
