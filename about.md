@@ -31,7 +31,7 @@ Coursework across calculus, linear algebra, probability theory, mathematical sta
 
 **Research Fellow** — Intelligent Computer Systems Research Institute (ICSRI), University of Miami
 
-**Founder &amp; Lead Developer** — toros-dev, an open-source engineering group building financial data infrastructure
+**Founder &amp; Lead Developer** — [toros-dev](https://toros-dev.github.io/), an open-source engineering group building financial data infrastructure
 
 ---
 
@@ -61,9 +61,10 @@ A few commitments that show up in everything I publish:
 
 ## Contact
 
-Email: [nsunder724@gmail.com](mailto:nsunder724@gmail.com)
-GitHub: [nikhilxsunder](https://github.com/nikhilxsunder) · [toros-dev](https://github.com/toros-dev)
-ORCID: [0009-0007-3323-1760](https://orcid.org/0009-0007-3323-1760)
-LinkedIn: [nikhil-sunder](https://www.linkedin.com/in/nikhil-sunder)
+- Email: [nsunder724@gmail.com](mailto:nsunder724@gmail.com)
+- GitHub: [nikhilxsunder](https://github.com/nikhilxsunder) · [toros-dev](https://github.com/toros-dev)
+- toros-dev: [toros-dev.github.io](https://toros-dev.github.io/) · [Team](https://toros-dev.github.io/team/)
+- ORCID: [0009-0007-3323-1760](https://orcid.org/0009-0007-3323-1760)
+- LinkedIn: [nikhil-sunder](https://www.linkedin.com/in/nikhil-sunder)
 
 Open to research collaboration and graduate program inquiries.

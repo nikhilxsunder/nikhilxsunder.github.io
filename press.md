@@ -1,6 +1,7 @@
 ---
 layout: page
 title: Press & Recognition
+nav_title: Press
 permalink: /press/
 ---
 

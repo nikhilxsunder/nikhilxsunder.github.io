@@ -40,6 +40,7 @@ minima:
     linkedin: nikhil-sunder
 
 # --- SEO / social preview ---
+logo: /assets/img/hoju-512.png
 twitter:
   card: summary_large_image
 social:
@@ -47,6 +48,7 @@ social:
   links:
     - https://github.com/nikhilxsunder
     - https://github.com/toros-dev
+    - https://toros-dev.github.io/
     - https://www.linkedin.com/in/nikhil-sunder
     - https://orcid.org/0009-0007-3323-1760
     - https://pypi.org/user/nikhil.sunder

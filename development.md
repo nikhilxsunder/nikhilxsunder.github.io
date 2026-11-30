@@ -76,7 +76,7 @@ Currently in redevelopment as the acquisition layer of the toros stack, feeding 
 pip install edgar-sec
 ```
 
-[Docs](https://toros-dev.github.io/edgar-sec/) · [PyPI](https://pypi.org/project/edgar-sec/) · [conda-forge](https://anaconda.org/conda-forge/edgar-sec) · [GitHub](https://github.com/toros-dev/edgar-sec)
+[Docs](https://toros-dev.github.io/edgar-sec/) · [PyPI](https://pypi.org/project/edgar-sec/) · [conda-forge](https://anaconda.org/conda-forge/edgar-sec) · [GitHub](https://github.com/toros-dev/edgar-sec) · [toros-dev](https://toros-dev.github.io/packages/#edgar-sec)
 
 ---
 
@@ -95,9 +95,9 @@ pip install edgar-sec
 
 toros is a pandas-backed data representation library that turns SEC filing data into self-validating financial objects. It uses registered DataFrame accessors to enforce financial semantics — type, unit, period, and taxonomy constraints — directly within the pandas backend, and layers specialized frame types (such as financial-statement representations) on top through inheritance. It serves as the interactive, semantically-aware data container that edgar-sec materializes filings into, giving researchers pandas ergonomics with domain-correct structure and validation rather than raw, untyped tables.
 
-Flagship project of [toros-dev](https://github.com/toros-dev).
+Flagship project of [toros-dev](https://toros-dev.github.io/).
 
-[GitHub](https://github.com/toros-dev/toros)
+[GitHub](https://github.com/toros-dev/toros) · [Roadmap](https://github.com/toros-dev/toros/blob/main/ROADMAP.md) · [toros-dev](https://toros-dev.github.io/packages/#toros)
 
 ---
 

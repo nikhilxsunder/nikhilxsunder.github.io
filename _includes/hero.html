@@ -1,0 +1,30 @@
+<section class="hero" aria-labelledby="hero-name">
+  <div class="wrapper hero-inner">
+
+    <div class="hero-text">
+      <h1 class="hero-name" id="hero-name">{{ site.title | escape }}</h1>
+
+      <p class="hero-tagline">
+        {%- assign tagline_lines = site.tagline | split: " · " -%}
+        {%- for line in tagline_lines -%}
+          <span>{{ line | escape }}</span>
+        {%- endfor -%}
+      </p>
+
+      {%- if page.hero_lede -%}
+        <p class="hero-lede">{{ page.hero_lede | escape }}</p>
+      {%- endif -%}
+
+      {%- if page.hero_links -%}
+        <ul class="hero-links">
+          {%- for item in page.hero_links -%}
+            <li><a href="{{ item.url }}">{{ item.label | escape }}</a></li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+
+    <img class="hero-mark" src="{{ '/assets/img/hoju.svg' | relative_url }}" alt="A flaming hōju, the wish-fulfilling jewel" width="272" height="272">
+
+  </div>
+</section>

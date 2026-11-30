@@ -10,10 +10,7 @@ Research and engineering groups I work within — one academic, one open-source.
 
 ## Intelligent Computer Systems Research Institute
 
-<p>
-  <img src="https://img.shields.io/badge/role-Research%20Fellow-blue.svg" alt="Research Fellow">
-  <img src="https://img.shields.io/badge/University%20of%20Miami-005030.svg" alt="University of Miami">
-</p>
+**Research Fellow** · University of Miami
 
 Approaching its 40th anniversary, ICSRI assembles researchers across machine learning, neuro-symbolic AI, platforms, personalized medicine, and AI ethics, advancing theoretical and computational work while probing the behavioral dynamics of how people interact with intelligent systems. As a center of excellence within the University of Miami Herbert Business School, it conducts and disseminates leading-edge research, advises industry and policymakers, and convenes conferences and workshops for the wider community.
 
@@ -33,10 +30,7 @@ Approaching its 40th anniversary, ICSRI assembles researchers across machine lea
 
 ## toros-dev
 
-<p>
-  <img src="https://img.shields.io/badge/role-Founder%20%26%20Lead%20Developer-blue.svg" alt="Founder and Lead Developer">
-  <a href="https://github.com/toros-dev"><img src="https://img.shields.io/badge/GitHub-toros--dev-181717.svg?logo=github&logoColor=white" alt="toros-dev on GitHub"></a>
-</p>
+**Founder &amp; Lead Developer** · [toros-dev.github.io](https://toros-dev.github.io/)
 
 toros-dev is a research-oriented engineering group building high-quality, open-source infrastructure for the acquisition, transformation, and analysis of financial disclosure data, with an emphasis on reliable, reproducible, model-ready systems spanning structured extraction, XBRL parsing, and the reconstruction of consistent financial time series across filings, companies, and reporting regimes.
 
@@ -44,7 +38,7 @@ Its flagship project, **toros**, is a modular Python toolkit that represents com
 
 **My role** is founder and lead developer: I set the architecture, own the public API surface across the stack, and maintain the release and distribution pipeline. The group's philosophy is grounded in research-grade software engineering — combining econometrics, machine learning, and systems design to produce tools suitable for both academic research and production analytics.
 
-[Organization](https://github.com/toros-dev)
+[Website](https://toros-dev.github.io/) · [Packages](https://toros-dev.github.io/packages/) · [Team](https://toros-dev.github.io/team/) · [GitHub](https://github.com/toros-dev)
 
 **Output**
 

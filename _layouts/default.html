@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="{{ page.lang | default: site.lang | default: "en" | replace: "_", "-" }}">
+
+  {%- include head.html -%}
+
+  <body>
+
+    <a class="skip-link" href="#content">Skip to content</a>
+
+    <div class="goshiki" aria-hidden="true"></div>
+
+    {%- include announcement.html -%}
+
+    {%- include header.html -%}
+
+    {%- if page.layout == "home" -%}
+      {%- include hero.html -%}
+    {%- endif -%}
+
+    <main class="page-content" id="content" aria-label="Content">
+      <div class="wrapper">
+        {{ content }}
+      </div>
+    </main>
+
+    {%- include footer.html -%}
+
+  </body>
+
+</html>

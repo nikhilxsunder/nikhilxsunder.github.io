@@ -1,26 +1,23 @@
 ---
 layout: home
 permalink: /
+hero_lede: >-
+  Building open-source infrastructure for computational economics — from raw
+  data acquisition to model-ready analysis.
+hero_links:
+  - label: GitHub
+    url: https://github.com/nikhilxsunder
+  - label: toros-dev
+    url: https://toros-dev.github.io/
+  - label: PyPI
+    url: https://pypi.org/user/nikhil.sunder
+  - label: ORCID
+    url: https://orcid.org/0009-0007-3323-1760
+  - label: LinkedIn
+    url: https://www.linkedin.com/in/nikhil-sunder
 ---
 
-<h1 align="center">Nikhil Sunder</h1>
-<h3 align="center">Quantitative Economics &amp; Finance · Open-Source Scientific Software</h3>
-
-<p align="center">
-  <em>Building open-source infrastructure for computational economics — from raw data acquisition to model-ready analysis.</em>
-</p>
-
-<p align="center">
-  <a href="https://github.com/nikhilxsunder"><img src="https://img.shields.io/badge/GitHub-181717?style=flat&logo=github&logoColor=white" alt="GitHub"></a>
-  <a href="https://github.com/toros-dev"><img src="https://img.shields.io/badge/toros--dev-181717?style=flat&logo=github&logoColor=white" alt="toros-dev"></a>
-  <a href="https://pypi.org/user/nikhil.sunder"><img src="https://img.shields.io/badge/PyPI-3776AB?style=flat&logo=pypi&logoColor=white" alt="PyPI"></a>
-  <a href="https://orcid.org/0009-0007-3323-1760"><img src="https://img.shields.io/badge/ORCID-A6CE39?style=flat&logo=orcid&logoColor=white" alt="ORCID"></a>
-  <a href="https://www.linkedin.com/in/nikhil-sunder"><img src="https://img.shields.io/badge/LinkedIn-0077B5?style=flat&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
-</p>
-
----
-
-I am an undergraduate in Quantitative Economics &amp; Finance at the [University of Miami Herbert Business School](https://www.mbs.miami.edu), a Research Fellow at the [Intelligent Computer Systems Research Institute](https://www.herbert.miami.edu/faculty-research/research-labs-centers-institutes/icsri/index.html), and founder of [toros-dev](https://github.com/toros-dev). My work sits at the intersection of econometrics, machine learning, and research-grade software engineering: I build the data infrastructure that quantitative research depends on, and I use it to study non-stationary dynamics and monetary policy.
+I am an undergraduate in Quantitative Economics &amp; Finance at the [University of Miami Herbert Business School](https://www.mbs.miami.edu), a Research Fellow at the [Intelligent Computer Systems Research Institute](https://www.herbert.miami.edu/faculty-research/research-labs-centers-institutes/icsri/index.html), and founder of [toros-dev](https://toros-dev.github.io/). My work sits at the intersection of econometrics, machine learning, and research-grade software engineering: I build the data infrastructure that quantitative research depends on, and I use it to study non-stationary dynamics and monetary policy.
 
 The through-line is a single stack. **Acquisition** libraries pull economic and disclosure data from primary sources. **Representation** layers turn that data into typed, validated structures. A **data layer** gathers the clients under one import. **Modeling** libraries, linear and neural, sit on top of a **numerical engine** published as its own distribution. The top-level packages are released as durable, documented, independently useful artifacts rather than as research code.
 
@@ -61,6 +58,4 @@ Current work centers on state-space models, spectral decomposition, and reinforc
 
 ---
 
-<p align="center">
-  <a href="mailto:nsunder724@gmail.com"><img src="https://img.shields.io/badge/Get%20in%20touch-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"></a>
-</p>
+[Get in touch](mailto:nsunder724@gmail.com){: .btn }

@@ -1,116 +1,763 @@
 ---
 ---
 
-@import "minima";
+// Site stylesheet. Self-contained: minima supplies the layouts, not the CSS.
 
-$footer-border: #e8e8e8;
-$footer-muted:  #6a6a6a;
+// =============================================================================
+// Palette
+//
+// Konshi kinji: sutras written in gold on indigo-dyed paper. The site chrome
+// (header, home hero, footer) is that indigo ground with gold line and
+// lettering; reading surfaces stay on shell white. The five colours of the
+// goshiki band and the syntax theme are sampled from the hoju mark.
+// =============================================================================
 
-.site-footer {
-  border-top: 1px solid $footer-border;
-  padding: 2.5rem 0 1.25rem;
-  font-size: 0.9rem;
-  line-height: 1.6;
+:root {
+  // Indigo ground and what sits on it. Constant across light and dark.
+  --kon:        #16254b;
+  --kon-deep:   #0e1832;
+  --kin:        #d8b25a;            // gold ink
+  --on-kon:     #f2efe4;            // gofun, shell white
+  --on-kon-dim: #b6bdd2;
+
+  // Goshiki, the five colours.
+  --goshiki-green:  #3e8a4f;
+  --goshiki-yellow: #efb21f;
+  --goshiki-red:    #c4162a;
+  --goshiki-white:  #f4eddc;
+  --goshiki-purple: #5b3f8c;
+
+  // Reading surface: light.
+  --paper:      #fbfbf8;
+  --paper-sunk: #f1f0e9;
+  --ink:        #1b2033;
+  --ink-dim:    #586074;
+  --rule:       #dddbd0;
+  --link:       #223a70;
+  --link-line:  #a07c22;
+  --link-hover: #b3301a;            // shu, vermilion
+  --focus:      #223a70;
+  --btn-bg:     #16254b;
+  --btn-fg:     #f2efe4;
+
+  --syn-comment: #5f6779;
+  --syn-keyword: #223a70;
+  --syn-string:  #25694a;
+  --syn-number:  #a8321b;
+  --syn-name:    #5b3f8c;
+  --syn-builtin: #7a5a10;
+
+  --font-display: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+  --font-body: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --measure: 42rem;                 // running text
+  --wide:    62rem;                 // header, hero, tables, footer
+  --gutter:  1.5rem;
 }
 
-.footer-grid {
-  display: grid;
-  grid-template-columns: 1.6fr 1fr 1fr 1fr;
-  gap: 2.5rem;
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper:      #0e1832;
+    --paper-sunk: #16254b;
+    --ink:        #e8e5d9;
+    --ink-dim:    #a2aac0;
+    --rule:       #2a3a66;
+    --link:       #e0bd6a;
+    --link-line:  #8c7435;
+    --link-hover: #ff8a66;
+    --focus:      #d8b25a;
+    --btn-bg:     #d8b25a;
+    --btn-fg:     #0e1832;
 
-  @media screen and (max-width: 800px) {
-    grid-template-columns: 1fr 1fr;
-    gap: 2rem;
-  }
-  @media screen and (max-width: 480px) {
-    grid-template-columns: 1fr;
-    gap: 1.75rem;
+    --syn-comment: #8d95ad;
+    --syn-keyword: #a3b9f2;
+    --syn-string:  #8fd0a8;
+    --syn-number:  #f39a7c;
+    --syn-name:    #c9b0ee;
+    --syn-builtin: #e0bd6a;
   }
 }
 
-.footer-name {
+// =============================================================================
+// Fonts (self-hosted, latin subset, SIL OFL 1.1; see assets/fonts/)
+// =============================================================================
+
+@font-face {
+  font-family: "Shippori Mincho";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("fonts/shippori-mincho-latin-500-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Shippori Mincho";
+  font-style: normal;
   font-weight: 600;
-  font-size: 1.05rem;
-  margin: 0 0 0.2rem;
+  font-display: swap;
+  src: url("fonts/shippori-mincho-latin-600-normal.woff2") format("woff2");
 }
 
-.footer-tagline {
-  color: $footer-muted;
-  font-size: 0.85rem;
-  margin: 0 0 0.75rem;
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2");
 }
 
-.footer-blurb {
-  color: $footer-muted;
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/ibm-plex-sans-latin-400-italic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("fonts/ibm-plex-sans-latin-600-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2");
+}
+
+// =============================================================================
+// Base
+// =============================================================================
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  font-size: 106.25%;               // 17px
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
   margin: 0;
-  max-width: 32ch;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.65;
+  font-kerning: normal;
+  -webkit-font-smoothing: antialiased;
 }
 
-.footer-heading {
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: $footer-muted;
-  margin: 0 0 0.7rem;
+::selection { background: rgba(216, 178, 90, 0.4); }
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 2px;
 }
 
-.footer-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-
-  li { margin-bottom: 0.35rem; }
-
-  a {
-    color: inherit;
-    text-decoration: none;
-    border-bottom: 1px solid transparent;
-    transition: border-color 0.15s ease, color 0.15s ease;
-
-    &:hover {
-      color: #2a7ae2;
-      border-bottom-color: currentColor;
-    }
-  }
+.wrapper {
+  width: 100%;
+  max-width: var(--wide);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
 }
 
-.footer-bottom {
-  margin-top: 2.25rem;
-  padding-top: 1.1rem;
-  border-top: 1px solid $footer-border;
-  color: $footer-muted;
-  font-size: 0.8rem;
+.skip-link {
+  position: absolute;
+  left: var(--gutter);
+  top: -4rem;
+  z-index: 10;
+  padding: 0.5rem 0.9rem;
+  background: var(--kin);
+  color: var(--kon-deep);
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 0 0 4px 4px;
 
-  a { color: inherit; text-decoration: underline; }
+  &:focus { top: 0; }
 }
 
-.footer-sep { margin: 0 0.5rem; opacity: 0.5; }
+// =============================================================================
+// Goshiki band
+// =============================================================================
 
-// --- Announcement bar ---
+.goshiki {
+  height: 5px;
+  background: linear-gradient(
+    90deg,
+    var(--goshiki-green)  0 20%,
+    var(--goshiki-yellow) 20% 40%,
+    var(--goshiki-red)    40% 60%,
+    var(--goshiki-white)  60% 80%,
+    var(--goshiki-purple) 80% 100%
+  );
+}
+
+// =============================================================================
+// Indigo chrome: announcement, header, hero, footer
+// =============================================================================
+
+.announcement,
+.site-header,
+.hero,
+.site-footer {
+  --focus: var(--kin);
+  color: var(--on-kon);
+}
+
 .announcement {
-  background: $grey-color-dark;
-  color: #fff;
-  font-size: $small-font-size;
-  line-height: 1.4;
-  padding: 0.5rem 0;
+  background: var(--kon-deep);
+  font-size: 0.85rem;
+  line-height: 1.45;
+  padding: 0.55rem 0;
 
   .wrapper {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
     align-items: baseline;
-    gap: 0.75rem;
-    text-align: center;
+    gap: 0.25rem 0.9rem;
   }
 
   a {
-    color: #fff;
+    color: var(--kin);
     font-weight: 600;
     text-decoration: underline;
-    text-underline-offset: 2px;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
     white-space: nowrap;
 
-    &:hover { color: lighten($brand-color, 25%); }
+    &:hover { color: var(--on-kon); }
+  }
+}
+
+.site-header {
+  background: var(--kon);
+  border-bottom: 1px solid rgba(216, 178, 90, 0.35);
+
+  .wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.35rem 2rem;
+    padding-top: 0.8rem;
+    padding-bottom: 0.8rem;
+  }
+}
+
+.site-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--on-kon);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.3rem;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+}
+
+.site-mark {
+  width: 2.1rem;
+  height: 2.1rem;
+  flex: none;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 1.5rem;
+}
+
+.page-link {
+  padding: 0.3rem 0;
+  color: var(--on-kon-dim);
+  font-size: 0.92rem;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+
+  &:hover {
+    color: var(--on-kon);
+    border-bottom-color: var(--kin);
+  }
+
+  &[aria-current="page"] {
+    color: var(--kin);
+    border-bottom-color: var(--kin);
+  }
+}
+
+// --- Home hero ---------------------------------------------------------------
+// Faint vertical rules stand in for the gold column lines of a ruled sutra
+// scroll; the double rule at the foot is the scroll's lower border.
+
+.hero {
+  position: relative;
+  background-color: var(--kon);
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0 calc(3.25rem - 1px),
+    rgba(216, 178, 90, 0.07) calc(3.25rem - 1px) 3.25rem
+  );
+  border-bottom: 1px solid var(--kin);
+  padding: 3.25rem 0 3.5rem;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 4px;
+    border-bottom: 1px solid rgba(216, 178, 90, 0.55);
+  }
+}
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2rem 3.5rem;
+}
+
+.hero-name {
+  margin: 0 0 0.9rem;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.5rem, 1.6rem + 3.6vw, 3.9rem);
+  line-height: 1.08;
+  letter-spacing: 0.005em;
+}
+
+.hero-tagline {
+  margin: 0 0 1.5rem;
+  color: var(--kin);
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.15rem, 1rem + 0.7vw, 1.4rem);
+  line-height: 1.4;
+
+  span { display: block; }
+}
+
+.hero-lede {
+  margin: 0 0 1.75rem;
+  max-width: 34rem;
+  color: var(--on-kon);
+  font-size: 1.05rem;
+}
+
+.hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.95rem;
+
+  a {
+    color: var(--on-kon);
+    text-decoration: underline;
+    text-decoration-color: var(--kin);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
+
+    &:hover { color: var(--kin); }
+  }
+}
+
+.hero-mark {
+  display: block;
+  width: clamp(11rem, 24vw, 17rem);
+  height: auto;
+}
+
+// --- Footer ------------------------------------------------------------------
+
+.site-footer {
+  margin-top: auto;
+  background: var(--kon);
+  border-top: 1px solid var(--kin);
+  padding: 2.75rem 0 1.5rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+
+  a {
+    color: var(--on-kon-dim);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+
+    &:hover {
+      color: var(--on-kon);
+      border-bottom-color: var(--kin);
+    }
+  }
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr 1fr 1fr;
+  gap: 2rem 2.5rem;
+}
+
+.footer-name {
+  margin: 0 0 0.2rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.2rem;
+}
+
+.footer-tagline {
+  margin: 0 0 0.8rem;
+  color: var(--kin);
+  font-size: 0.86rem;
+
+  span { display: block; }
+}
+
+.footer-blurb {
+  margin: 0;
+  max-width: 34ch;
+  color: var(--on-kon-dim);
+}
+
+.footer-heading {
+  margin: 0 0 0.6rem;
+  color: var(--kin);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.3;
+}
+
+.footer-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li { margin-bottom: 0.3rem; }
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin-top: 2.25rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid rgba(216, 178, 90, 0.3);
+  color: var(--on-kon-dim);
+  font-size: 0.82rem;
+}
+
+// =============================================================================
+// Reading surface
+// =============================================================================
+
+.page-content {
+  flex: 1 0 auto;
+  padding: 2.75rem 0 4rem;
+}
+
+.post-header { margin-bottom: 2rem; }
+
+.post-title,
+.page-heading {
+  margin: 0;
+  max-width: var(--measure);
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.1rem, 1.6rem + 2vw, 2.8rem);
+  line-height: 1.12;
+}
+
+.page-content {
+  h1, h2, h3, h4, h5, h6 {
+    max-width: var(--measure);
+    margin: 2.25rem 0 0.8rem;
+    line-height: 1.25;
+    scroll-margin-top: 1.5rem;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+  }
+
+  h1 { font-size: 2.1rem; font-weight: 500; }
+  h2 { font-size: 1.65rem; }
+  h3 { font-size: 1.3rem; }
+  h4, h5, h6 { font-size: 1rem; font-weight: 600; }
+
+  // Page titles keep their own margins.
+  .post-title,
+  .page-heading { margin: 0; }
+
+  p, ul, ol, dl, blockquote {
+    max-width: var(--measure);
+    margin: 0 0 1.15rem;
+  }
+
+  ul, ol { padding-left: 1.3rem; }
+  li { margin-bottom: 0.4rem; }
+  li > ul, li > ol { margin: 0.4rem 0 0; }
+
+  strong { font-weight: 600; }
+
+  a {
+    color: var(--link);
+    text-decoration: underline;
+    text-decoration-color: var(--link-line);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+
+    &:hover {
+      color: var(--link-hover);
+      text-decoration-color: currentColor;
+    }
+  }
+
+  // Image links (badges) carry no underline.
+  a:has(> img) { text-decoration: none; }
+
+  hr {
+    height: 1px;
+    margin: 2.5rem 0;
+    border: 0;
+    background: var(--rule);
+  }
+
+  blockquote {
+    padding: 0.1rem 0 0.1rem 1.15rem;
+    border-left: 2px solid var(--link-line);
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 1.12rem;
+    line-height: 1.5;
+
+    > :last-child { margin-bottom: 0; }
+    strong { font-weight: 600; }
+  }
+
+  img,
+  iframe,
+  object {
+    max-width: 100%;
+  }
+
+  img { height: auto; vertical-align: middle; }
+
+  iframe,
+  object {
+    display: block;
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    background: #fff;
+  }
+
+  // The package pages centre banners and badge rows in markup written for
+  // GitHub READMEs; here they sit on the text column's left edge.
+  [align="center"] {
+    max-width: var(--measure);
+    margin: 0 0 1.15rem;
+    text-align: left;
+  }
+
+  div[align="center"] img { max-width: min(100%, 26rem); }
+}
+
+// On the home page the h3s are the section headings.
+.home h3 { font-size: 1.65rem; }
+
+// --- Code --------------------------------------------------------------------
+
+code,
+pre,
+kbd {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+}
+
+:not(pre) > code {
+  padding: 0.12em 0.34em;
+  border-radius: 3px;
+  background: var(--paper-sunk);
+  overflow-wrap: anywhere;
+}
+
+a > code { color: inherit; }
+
+pre {
+  max-width: 50rem;
+  margin: 0 0 1.25rem;
+  padding: 0.95rem 1.1rem;
+  overflow-x: auto;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--paper-sunk);
+  font-size: 0.82rem;
+  line-height: 1.6;
+  tab-size: 4;
+
+  code { font-size: inherit; }
+}
+
+figure.highlight { margin: 0; }
+
+summary {
+  max-width: var(--measure);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+details[open] > summary { margin-bottom: 0.8rem; }
+
+// Rouge token classes.
+.highlight {
+  .c, .ch, .cd, .cm, .cp, .cpf, .c1, .cs { color: var(--syn-comment); font-style: italic; }
+  .k, .kc, .kd, .kn, .kp, .kr, .kt, .kv, .ow { color: var(--syn-keyword); }
+  .s, .sa, .sb, .sc, .dl, .sd, .s2, .se, .sh, .si, .sx, .sr, .s1, .ss { color: var(--syn-string); }
+  .m, .mb, .mf, .mh, .mi, .il, .mo, .mx { color: var(--syn-number); }
+  .nc, .nd, .ne, .nf, .fm, .nn, .nl { color: var(--syn-name); }
+  .na, .nb, .bp, .nt, .no, .vc, .vg, .vi { color: var(--syn-builtin); }
+  .gd { color: var(--syn-number); }
+  .gi { color: var(--syn-string); }
+  .ge { font-style: italic; }
+  .gs { font-weight: 600; }
+}
+
+// --- Tables ------------------------------------------------------------------
+
+table {
+  min-width: min(100%, var(--measure));
+  max-width: 100%;
+  margin: 0 0 1.5rem;
+  border-collapse: collapse;
+  font-size: 0.93rem;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+
+th,
+td {
+  padding: 0.6rem 1.5rem 0.6rem 0;
+  text-align: left;
+  vertical-align: top;
+
+  &:last-child { padding-right: 0; }
+}
+
+th {
+  border-bottom: 1.5px solid var(--ink);
+  color: var(--ink-dim);
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+td { border-bottom: 1px solid var(--rule); }
+
+// Package names stay on one line.
+table code { white-space: nowrap; overflow-wrap: normal; }
+
+// --- Button ------------------------------------------------------------------
+
+.page-content a.btn {
+  display: inline-block;
+  padding: 0.55rem 1.15rem;
+  border-radius: 4px;
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+
+  &:hover {
+    background: var(--link-hover);
+    color: #fff;
+  }
+}
+
+// =============================================================================
+// Dark scheme adjustments
+// =============================================================================
+
+@media (prefers-color-scheme: dark) {
+  // Project banners are drawn for a light page.
+  .page-content div[align="center"] img {
+    padding: 0.6rem 0.9rem;
+    border-radius: 8px;
+    background: #fbfbf8;
+  }
+
+  th { border-bottom-color: var(--link-line); }
+
+  .page-content a.btn:hover {
+    background: var(--on-kon);
+    color: var(--kon-deep);
+  }
+}
+
+// =============================================================================
+// Small screens
+// =============================================================================
+
+@media (max-width: 52rem) {
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 40rem) {
+  :root { --gutter: 1.15rem; }
+
+  .hero { padding: 2.25rem 0 2.5rem; }
+
+  .hero-inner { grid-template-columns: 1fr; }
+
+  .hero-mark {
+    grid-row: 1;
+    width: 8.5rem;
+  }
+
+  .site-nav { gap: 0 1.1rem; }
+
+  .page-link {
+    padding: 0.2rem 0;
+    font-size: 0.9rem;
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 30rem) {
+  .footer-grid { grid-template-columns: 1fr; }
+}
+
+@media print {
+  .goshiki,
+  .announcement,
+  .site-nav,
+  .skip-link { display: none; }
+
+  .site-header,
+  .hero,
+  .site-footer {
+    background: none;
+    color: #000;
   }
 }
